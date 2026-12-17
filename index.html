@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Request a Reservation — Layton Utah Shoreline Stake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #edf1e7;
+        --surface: #ffffff;
+        --surface-2: #f2f5ec;
+        --panel: #e7efe0;
+        --ink: #1d2a20;
+        --ink-soft: #5a685c;
+        --ink-faint: #8b978a;
+        --line: #dbe3d2;
+        --accent: #1e4d38;
+        --accent-deep: #173d2c;
+        --accent-ink: #ffffff;
+        --accent-soft: #e7efe1;
+        --chip: #dfe9d5;
+        --error: #b3261e;
+        --error-bg: #fbeae8;
+        --ok: #1c6b3c;
+        --ok-bg: #e2f0e4;
+        --radius: 20px;
+        --radius-s: 12px;
+        --shadow: 0 1px 2px rgba(29, 42, 32, 0.05), 0 12px 32px rgba(29, 42, 32, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10150f;
+          --surface: #1b221a;
+          --surface-2: #232b21;
+          --panel: #1e2b1f;
+          --ink: #e9efe6;
+          --ink-soft: #a9b6a4;
+          --ink-faint: #7e8c7a;
+          --line: #333f30;
+          --accent: #35755a;
+          --accent-deep: #2a5f49;
+          --accent-ink: #ffffff;
+          --accent-soft: #223528;
+          --chip: #2a3d2c;
+          --error: #f2a49e;
+          --error-bg: #3d1f1c;
+          --ok: #8fd3a5;
+          --ok-bg: #1e3527;
+          --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 72rem; margin: 0 auto; padding: 1.4rem 1.25rem 2.5rem; }
+      .visually-hidden {
+        position: absolute !important; width: 1px; height: 1px;
+        clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        display: flex; align-items: center; gap: 0.8rem;
+        padding-bottom: 1.1rem; border-bottom: 1px solid var(--line);
+      }
+      .brand-mark {
+        width: 2.9rem; height: 2.9rem; border-radius: 13px; flex: none;
+        background: var(--accent); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .brand-name { line-height: 1.25; }
+      .brand-name .over { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+      .brand-name .name { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; }
+      .topbar .spacer { flex: 1; }
+      .topbar .locs { font-size: 0.82rem; color: var(--ink-faint); text-align: right; }
+      @media (max-width: 560px) { .topbar .locs { display: none; } }
+
+      /* ---------- Intro ---------- */
+      .intro { padding: 1.6rem 0 0; max-width: 46rem; }
+      h1 {
+        font-size: 1.9rem; line-height: 1.15; font-weight: 800;
+        letter-spacing: -0.025em; margin: 0 0 0.55rem;
+      }
+      .lede { color: var(--ink-soft); margin: 0; max-width: 40rem; }
+      .lede strong { color: var(--ink); }
+      .meta-row {
+        display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem;
+        margin: 1.15rem 0 0; padding: 0; list-style: none;
+        font-size: 0.86rem; color: var(--ink-soft); font-weight: 500;
+      }
+      .meta-row li { display: inline-flex; align-items: center; gap: 0.45rem; }
+      .meta-row svg { color: var(--accent); flex: none; }
+
+      /* ---------- Progress ---------- */
+      .progress {
+        list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem 2rem;
+        margin: 1.6rem 0 1.4rem; padding: 1.1rem 0 0;
+        border-top: 1px solid var(--line);
+      }
+      .progress li {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        font-size: 0.86rem; font-weight: 600; color: var(--ink-faint);
+      }
+      .progress li .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 1.65rem; height: 1.65rem; border-radius: 50%;
+        background: var(--panel); color: var(--ink-soft);
+        font-size: 0.82rem; font-weight: 700; flex: none;
+      }
+      .progress li.is-current { color: var(--ink); }
+      .progress li.is-current .num { background: var(--accent); color: var(--accent-ink); }
+      .progress li.is-done { color: var(--ink-soft); }
+      .progress li.is-done .num { background: var(--accent-soft); color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .progress li.is-done .num { color: var(--ok); } }
+      @media (max-width: 560px) {
+        .progress { gap: 0.5rem 1rem; }
+        .progress li { font-size: 0.78rem; }
+      }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        display: grid; grid-template-columns: minmax(0, 1fr) 19.5rem;
+        gap: 1.4rem; align-items: start;
+      }
+      @media (max-width: 1023px) { .layout { grid-template-columns: 1fr; } }
+
+      /* ---------- Card / steps ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 1.7rem 1.6rem 1.8rem;
+      }
+      @media (max-width: 560px) { .card { padding: 1.3rem 1.1rem 1.4rem; } }
+      fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+      .step { display: none; }
+      .step.is-active { display: block; }
+      .step-eyebrow {
+        font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--ink-faint); margin: 0 0 0.5rem;
+      }
+      .step h2 {
+        font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em;
+        margin: 0 0 0.35rem; line-height: 1.2;
+      }
+      .step .step-intro { color: var(--ink-soft); margin: 0 0 1.3rem; font-size: 0.95rem; max-width: 34rem; }
+
+      .field { margin-bottom: 1.15rem; }
+      .field > label, .field > .label {
+        display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem;
+      }
+      .req { color: var(--error); font-weight: 700; }
+      .hint { font-size: 0.85rem; color: var(--ink-soft); margin: 0.35rem 0 0; }
+      .hint strong { color: var(--ink); }
+      input[type="text"], input[type="email"], input[type="tel"],
+      input[type="date"], input[type="number"], select, textarea {
+        width: 100%; padding: 0.65rem 0.75rem; font: inherit; font-size: 1rem;
+        color: var(--ink); background: var(--surface);
+        border: 1px solid var(--line); border-radius: 10px;
+      }
+      textarea { min-height: 5.5rem; resize: vertical; }
+      select:disabled { background: var(--surface-2); color: var(--ink-faint); cursor: not-allowed; }
+      .time-hint { margin: -0.4rem 0 1rem; }
+      .backup-time-hint { margin-top: 0.5rem; }
+      input:focus, select:focus, textarea:focus {
+        outline: 3px solid var(--accent-soft); outline-offset: 0; border-color: var(--accent);
+      }
+      .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--error); }
+      .error-msg { display: none; color: var(--error); font-size: 0.875rem; font-weight: 600; margin: 0.4rem 0 0; }
+      .field.invalid .error-msg { display: block; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+      @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+      .grid-3 { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 0.9rem; }
+      @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
+      .choice-section { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.3rem; }
+      .choice-section h3 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 0.35rem; }
+      .choice-section > p { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 1.15rem; max-width: 36rem; }
+      .backup-field .sub-label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 0.35rem; }
+      .optional-tag { color: var(--ink-faint); font-weight: 600; font-size: 0.82rem; }
+
+      /* Facility tiles */
+      .facility-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+      @media (max-width: 560px) { .facility-list { grid-template-columns: 1fr; } }
+      .facility {
+        position: relative; display: block; text-align: center;
+        border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 1.05rem 0.7rem 0.95rem; cursor: pointer; min-height: 3rem;
+        background: var(--surface);
+      }
+      .facility:hover { border-color: var(--accent); }
+      .facility input {
+        appearance: none; -webkit-appearance: none;
+        position: absolute; top: 0.65rem; right: 0.65rem;
+        width: 1.3rem; height: 1.3rem; border-radius: 50%;
+        border: 2px solid var(--line); background: var(--surface);
+        cursor: pointer; margin: 0;
+      }
+      .facility input:checked {
+        border-color: var(--accent);
+        background: radial-gradient(circle, var(--accent) 0 0.32rem, transparent 0.37rem), var(--surface);
+      }
+      .facility .fic {
+        color: var(--accent); display: flex; justify-content: center; margin-bottom: 0.45rem;
+      }
+      .facility .fname { font-weight: 700; font-size: 0.95rem; display: block; }
+      .facility .faddr { color: var(--ink-soft); font-size: 0.8rem; display: block; margin-top: 0.2rem; line-height: 1.4; }
+      .facility:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .facility:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .facility .fclosed {
+        display: inline-block; margin-top: 0.5rem;
+        background: var(--error-bg); color: var(--error);
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+        padding: 0.22rem 0.55rem; border-radius: 999px;
+      }
+      .closure-notice {
+        background: var(--error-bg); border-radius: 14px;
+        padding: 0.9rem 1rem; font-size: 0.925rem; margin: 0 0 1.15rem;
+      }
+      .closure-notice p { margin: 0.2rem 0; }
+      .closure-notice.is-blocked { outline: 2px solid var(--error); outline-offset: -2px; }
+
+      /* Calendar */
+      .cal { margin-top: 0.4rem; }
+      .cal-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0.2rem; }
+      .cal-title { font-weight: 800; font-size: 1.02rem; letter-spacing: -0.01em; }
+      .cal-nav {
+        appearance: none; border: 0; background: transparent; cursor: pointer;
+        width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--ink);
+        display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem;
+      }
+      .cal-nav:hover { background: var(--surface-2); }
+      .cal-nav:disabled { color: var(--ink-faint); cursor: default; background: transparent; }
+      .cal-nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin-top: 0.6rem; }
+      .cal-dow {
+        text-align: center; font-size: 0.72rem; font-weight: 600;
+        color: var(--ink-faint); padding: 0.25rem 0;
+      }
+      .cal-day {
+        appearance: none; border: 0; cursor: pointer; font: inherit;
+        min-height: 2.9rem; border-radius: 10px;
+        background: var(--surface-2); color: var(--ink);
+        font-size: 0.92rem; font-weight: 500;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .cal-day:hover:not(:disabled) { background: var(--chip); }
+      .cal-day:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+      .cal-day.is-today { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 800; }
+      .cal-day.is-selected { background: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: none; }
+      .cal-day:disabled { background: transparent; color: var(--ink-faint); cursor: not-allowed; font-weight: 400; }
+      .cal-day.is-selected:disabled { background: var(--error-bg); color: var(--error); font-weight: 800; box-shadow: inset 0 0 0 2px var(--error); }
+      .cal-blank { min-height: 2.9rem; }
+
+      .selected-panel {
+        background: var(--surface-2); border-radius: 14px;
+        padding: 1rem 1.1rem; margin-top: 1.1rem;
+      }
+      .selected-panel .sel-date { font-weight: 800; font-size: 1rem; margin: 0; }
+      .selected-panel .sel-status { color: var(--ink-soft); font-size: 0.88rem; margin: 0.15rem 0 0; }
+      .window-chip {
+        display: inline-block; margin-top: 0.6rem;
+        background: var(--chip); color: var(--ink);
+        font-size: 0.82rem; font-weight: 600;
+        padding: 0.4rem 0.75rem; border-radius: 8px;
+      }
+      @media (prefers-color-scheme: dark) { .window-chip { color: var(--ink); } }
+
+      /* Checkboxes / radios in lists */
+      .check-list { display: grid; gap: 0.5rem; }
+      .check-list.cols { grid-template-columns: 1fr 1fr; }
+      @media (max-width: 560px) { .check-list.cols { grid-template-columns: 1fr; } }
+      .check-item {
+        display: flex; gap: 0.65rem; align-items: flex-start;
+        padding: 0.7rem 0.8rem; border: 1.5px solid var(--line); border-radius: var(--radius-s);
+        cursor: pointer; min-height: 2.75rem; background: var(--surface); font-size: 0.95rem;
+      }
+      .check-item:hover { border-color: var(--accent); }
+      .check-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .check-item input { width: 1.2rem; height: 1.2rem; margin-top: 0.12rem; accent-color: var(--accent); flex: none; }
+      .check-item .sub { display: block; font-size: 0.83rem; color: var(--ink-soft); margin-top: 0.1rem; }
+      .check-item.is-off { opacity: 0.6; cursor: not-allowed; }
+      .check-item.is-off:hover { border-color: var(--line); }
+      .check-item.plain { border: 0; padding-left: 0.2rem; background: transparent; }
+      .check-item.plain:hover { border-color: transparent; }
+      .check-item.plain:has(input:checked) { background: transparent; }
+
+      .callout {
+        background: var(--accent-soft); border-radius: 14px;
+        padding: 0.9rem 1rem; font-size: 0.925rem; margin: 0 0 1.05rem;
+      }
+      .callout p { margin: 0.2rem 0; }
+
+      .error-summary {
+        display: none; background: var(--error-bg); border: 1px solid var(--error);
+        border-radius: var(--radius-s); padding: 0.8rem 1rem; margin-bottom: 1rem;
+      }
+      .error-summary.show { display: block; }
+      .error-summary p { margin: 0 0 0.3rem; font-weight: 700; }
+      .error-summary ul { margin: 0; padding-left: 1.15rem; font-size: 0.9rem; }
+
+      /* Nav buttons */
+      .nav {
+        display: flex; gap: 0.7rem; margin-top: 1.5rem; flex-wrap: wrap;
+        border-top: 1px solid var(--line); padding-top: 1.3rem;
+      }
+      .nav.no-rule { border-top: 0; padding-top: 0; }
+      .btn {
+        appearance: none; border: 1.5px solid var(--accent); cursor: pointer;
+        background: var(--accent); color: var(--accent-ink);
+        font: inherit; font-weight: 700; font-size: 0.98rem;
+        padding: 0.7rem 1.35rem; border-radius: 10px; min-height: 2.9rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        text-decoration: none;
+      }
+      .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+      .btn.secondary { background: transparent; color: var(--accent); }
+      .btn.secondary:hover { background: var(--accent-soft); }
+      @media (prefers-color-scheme: dark) { .btn.secondary { color: var(--ink); border-color: var(--line); } }
+      .btn:active { transform: translateY(1px); }
+      .btn:focus-visible, a:focus-visible {
+        outline: 3px solid var(--accent); outline-offset: 2px;
+      }
+      .nav .spacer { flex: 1; }
+
+      /* Review */
+      .review-list { margin: 0; }
+      .review-group { border-top: 1px solid var(--line); padding: 0.9rem 0; }
+      .review-group:first-child { border-top: 0; padding-top: 0.2rem; }
+      .review-group-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; }
+      .review-group-head h3 { font-size: 1rem; margin: 0; }
+      .edit-link {
+        margin-left: auto; font-size: 0.875rem; font-weight: 600; color: var(--accent);
+        background: none; border: 0; cursor: pointer; padding: 0.5rem 0.4rem; min-height: 2.25rem;
+        text-decoration: underline;
+      }
+      .review-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.4rem 0.8rem; padding: 0.18rem 0; font-size: 0.95rem; }
+      .review-row dt { color: var(--ink-soft); font-weight: 500; }
+      .review-row dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+      @media (max-width: 520px) { .review-row { grid-template-columns: 1fr; gap: 0; padding: 0.3rem 0; } }
+
+      /* Submitted */
+      .done-badge {
+        width: 3.4rem; height: 3.4rem; border-radius: 50%;
+        background: var(--ok-bg); color: var(--ok);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem;
+      }
+      .summary-box {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+        padding: 1rem; margin: 1rem 0;
+      }
+      .summary-box h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+      .summary-text {
+        white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.85rem; line-height: 1.55; margin: 0;
+        max-height: 26rem; overflow-y: auto;
+      }
+      .copy-feedback { font-size: 0.9rem; font-weight: 700; color: var(--ok); min-height: 1.4rem; margin: 0.4rem 0 0; }
+
+      /* ---------- Sidebar ---------- */
+      .side-panel {
+        background: var(--panel); border-radius: var(--radius);
+        padding: 1.5rem 1.4rem 1.6rem; margin-bottom: 1.6rem;
+      }
+      .side-panel .fic { color: var(--accent); margin-bottom: 0.7rem; }
+      .side-panel h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
+      .side-panel > p { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 1.1rem; }
+      .side-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+      .side-steps li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.92rem; font-weight: 600; }
+      .side-steps .n {
+        width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none;
+        border: 1.5px solid var(--accent); color: var(--accent);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 0.8rem; font-weight: 700;
+      }
+      .side-note { padding: 0 0.3rem; margin-bottom: 1.5rem; }
+      .side-note .nic { color: var(--accent); margin-bottom: 0.4rem; }
+      .side-note h4 { font-size: 0.95rem; margin: 0 0 0.4rem; }
+      .side-note p { font-size: 0.87rem; color: var(--ink-soft); margin: 0 0 0.7rem; }
+      .side-note p:last-child { margin-bottom: 0; }
+      .side-note ul { margin: 0; padding-left: 1.1rem; font-size: 0.87rem; color: var(--ink-soft); }
+      .side-note li { margin: 0.25rem 0; }
+      .side-note li strong { color: var(--ink); }
+
+      /* ---------- Footer ---------- */
+      .foot {
+        display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: space-between;
+        border-top: 1px solid var(--line); margin-top: 1.8rem; padding-top: 1rem;
+        font-size: 0.8rem; color: var(--ink-faint);
+      }
+      .foot .fbrand { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3M10.2 4h3.6"/><path d="M12 5.5 5 10v9.5h14V10l-7-4.5Z"/><path d="M9.5 19.5v-4.5h5v4.5"/><path d="M2.5 19.5h19"/></svg>
+        </span>
+        <span class="brand-name">
+          <span class="over">Layton Utah</span>
+          <span class="name">Shoreline Stake</span>
+        </span>
+        <span class="spacer"></span>
+        <span class="locs">Stake Center · West Gentile · Bowery</span>
+      </header>
+
+      <div class="intro">
+        <h1>Request a reservation</h1>
+        <p class="lede">
+          One form for the Stake Center, West Gentile, or the Bowery. Give us
+          <strong>the date and time you&rsquo;re hoping for</strong> — plus a backup or two, if you have other options.
+          The building rep will check the official Church calendar, try your backups if needed,
+          and suggest other open times where possible. Submitting doesn&rsquo;t mean it&rsquo;s approved.
+        </p>
+        <ul class="meta-row">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            7:00 AM–10:00 PM
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Mountain Time
+          </li>
+          <li>No Sundays · Mondays end by 6 PM</li>
+          <li>Tue–Thu evenings reserved at the Stake Center</li>
+        </ul>
+      </div>
+
+      <ol class="progress" id="progress" aria-label="Request progress">
+        <li data-step="1"><span class="num">1</span><span class="lbl">When &amp; where</span></li>
+        <li data-step="2"><span class="num">2</span><span class="lbl">Event &amp; areas</span></li>
+        <li data-step="3"><span class="num">3</span><span class="lbl">Contact &amp; key</span></li>
+        <li data-step="4"><span class="num">4</span><span class="lbl">Review</span></li>
+        <li data-step="5"><span class="num">5</span><span class="lbl">Submitted</span></li>
+      </ol>
+
+      <div class="layout">
+        <form class="card" id="requestForm" novalidate>
+          <!-- ================= STEP 1 ================= -->
+          <fieldset class="step is-active" data-step-panel="1">
+            <p class="step-eyebrow">Step 1 of 5</p>
+            <h2>What time are you hoping for?</h2>
+            <p class="step-intro">Pick the building and your first-choice date, including setup and cleanup in your times. The start time is optional. Backup times below are optional too — add one or two only if you have other options that would work.</p>
+            <div class="error-summary" data-error-summary aria-live="polite"></div>
+
+            <div class="field" data-field="facility">
+              <span class="label" id="facilityLabel">Building <span class="req" aria-hidden="true">*</span></span>
+              <div class="facility-list" role="radiogroup" aria-labelledby="facilityLabel">
+                <label class="facility">
+                  <input type="radio" name="facility" value="Stake Center" />
+                  <span class="fic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3M10.2 4h3.6"/><path d="M12 5.5 5 10v9.5h14V10l-7-4.5Z"/><path d="M9.5 19.5v-4.5h5v4.5"/><path d="M2.5 19.5h19"/></svg></span>
+                  <span class="fname">Stake Center</span>
+                  <span class="faddr">400 S 2200 W<br />Layton, UT 84041</span>
+                </label>
+                <label class="facility">
+                  <input type="radio" name="facility" value="West Gentile" />
+                  <span class="fic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3M10.2 4h3.6"/><path d="M12 5.5 5 10v9.5h14V10l-7-4.5Z"/><path d="M9.5 19.5v-4.5h5v4.5"/><path d="M2.5 19.5h19"/></svg></span>
+                  <span class="fname">West Gentile</span>
+                  <span class="faddr">2120 W Gentile Street<br />Layton, UT 84041</span>
+                  <span class="fclosed">Closed in 2027</span>
+                </label>
+                <label class="facility">
+                  <input type="radio" name="facility" value="Bowery" />
+                  <span class="fic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5v-9L12 5l8 6.5v9"/><path d="M2.5 20.5h19"/><path d="M8 20.5v-6h8v6"/></svg></span>
+                  <span class="fname">Bowery</span>
+                  <span class="faddr">2120 W Gentile Street<br />Layton, UT 84041</span>
+                  <span class="fclosed">Closed in 2027</span>
+                </label>
+              </div>
+              <p class="error-msg">Choose a building.</p>
+            </div>
+
+            <div class="closure-notice" id="closureNotice" aria-live="polite">
+              <p id="closureNoticeText"><strong>West Gentile and the Bowery are closed for all of 2027.</strong> December 2026 dates there are still requestable. For any 2027 date, please request the <strong>Stake Center</strong> (400 S 2200 W) instead.</p>
+            </div>
+
+            <div class="callout" id="weeklyBlockNotice">
+              <p><strong>Tuesday&ndash;Thursday evenings at the Stake Center are reserved.</strong></p>
+              <p>Mutual meets Tuesdays and Wednesdays, 6:00&ndash;10:00 p.m. Relief Society meets Thursdays, 6:00&ndash;10:00 p.m. Daytime is still open to request.</p>
+            </div>
+
+            <div class="field" data-field="date">
+              <span class="label" id="dateLabel">First-choice date <span class="req" aria-hidden="true">*</span></span>
+              <input type="hidden" id="date" name="date" />
+              <div class="cal" role="group" aria-labelledby="dateLabel">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8592;</button>
+                  <span class="cal-title" id="calTitle">Month</span>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&#8594;</button>
+                </div>
+                <div class="cal-grid" id="calGrid" aria-label="Choose a date"></div>
+              </div>
+              <div class="selected-panel" id="selectedPanel">
+                <p class="sel-date" id="selectedDateLabel">No date picked yet</p>
+                <p class="sel-status" id="dateHint">Tap a day above to choose your first-choice date. Buildings are closed to reservations on Sundays, Mondays must end by 6:00 p.m., and Tuesday, Wednesday, and Thursday evenings at the Stake Center are reserved for Mutual and Relief Society.</p>
+                <span class="window-chip hidden" id="selectedWindow"></span>
+              </div>
+              <p class="error-msg" data-error-for="date"></p>
+            </div>
+
+            <div class="grid-2">
+              <div class="field" data-field="startTime">
+                <label for="startTime">First-choice start time <span class="optional-tag">(optional)</span></label>
+                <select id="startTime" name="startTime" disabled><option value="">Choose a building and date first</option></select>
+                <p class="error-msg" data-error-for="startTime"></p>
+              </div>
+              <div class="field" data-field="endTime">
+                <label for="endTime">First-choice end time <span class="req" aria-hidden="true">*</span></label>
+                <select id="endTime" name="endTime" required disabled><option value="">Choose a building and date first</option></select>
+                <p class="error-msg" data-error-for="endTime"></p>
+              </div>
+            </div>
+            <p class="hint time-hint" id="primaryTimeHint">Choose a building and date first. Times that aren&rsquo;t available for that day will be blocked out and can&rsquo;t be selected.</p>
+
+            <div class="field" data-field="setupConfirm">
+              <label class="check-item plain">
+                <input type="checkbox" id="setupConfirm" />
+                <span>These times include setup and cleanup. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="error-msg">Confirm that your window includes setup and cleanup.</p>
+            </div>
+
+            <div class="choice-section">
+              <h3>Backup options, just in case</h3>
+              <p>These are optional. If only your first choice works, leave both backups blank. If you do have other options, add up to two other dates and times you would be happy with — a backup can save a round of messages if your first choice is booked. The building rep will check your choices in order. Backups are alternatives for the same event, not extra bookings.</p>
+
+              <div class="field backup-field" data-field="backup1">
+                <span class="label">Backup option 1 <span class="optional-tag">(optional)</span></span>
+                <div class="grid-3">
+                  <div>
+                    <label class="sub-label" for="backup1Date">Backup option 1 date</label>
+                    <input type="date" id="backup1Date" name="backup1Date" />
+                  </div>
+                  <div>
+                    <label class="sub-label" for="backup1Start">Backup option 1 start time</label>
+                    <select id="backup1Start" name="backup1Start" disabled><option value="">Pick a backup date first</option></select>
+                  </div>
+                  <div>
+                    <label class="sub-label" for="backup1End">Backup option 1 end time</label>
+                    <select id="backup1End" name="backup1End" disabled><option value="">Pick a backup date first</option></select>
+                  </div>
+                </div>
+                <p class="hint backup-time-hint" id="backup1TimeHint">Pick a backup date first. Times that aren&rsquo;t available for that day will be blocked out and can&rsquo;t be selected.</p>
+                <p class="error-msg" data-error-for="backup1"></p>
+              </div>
+
+              <div class="field backup-field" data-field="backup2">
+                <span class="label">Backup option 2 <span class="optional-tag">(optional)</span></span>
+                <div class="grid-3">
+                  <div>
+                    <label class="sub-label" for="backup2Date">Backup option 2 date</label>
+                    <input type="date" id="backup2Date" name="backup2Date" />
+                  </div>
+                  <div>
+                    <label class="sub-label" for="backup2Start">Backup option 2 start time</label>
+                    <select id="backup2Start" name="backup2Start" disabled><option value="">Pick a backup date first</option></select>
+                  </div>
+                  <div>
+                    <label class="sub-label" for="backup2End">Backup option 2 end time</label>
+                    <select id="backup2End" name="backup2End" disabled><option value="">Pick a backup date first</option></select>
+                  </div>
+                </div>
+                <p class="hint backup-time-hint" id="backup2TimeHint">Pick a backup date first. Times that aren&rsquo;t available for that day will be blocked out and can&rsquo;t be selected.</p>
+                <p class="error-msg" data-error-for="backup2"></p>
+              </div>
+
+              <div class="field" data-field="flexibility">
+                <span class="label">If none of those times are available <span class="req" aria-hidden="true">*</span></span>
+                <div class="check-list" role="radiogroup" aria-label="Flexibility if your times are unavailable">
+                  <label class="check-item"><input type="radio" name="flexibility" value="Flexible — the building rep can suggest other open times" /><span>I&rsquo;m flexible<span class="sub">The building rep can suggest other open times that might work.</span></span></label>
+                  <label class="check-item"><input type="radio" name="flexibility" value="Only the times listed work" /><span>Only the times above work for me<span class="sub">If they are taken, the building rep will let you know rather than suggest alternatives.</span></span></label>
+                </div>
+                <p class="error-msg">Tell us whether the building rep can suggest other times if yours are taken.</p>
+              </div>
+            </div>
+
+            <div class="nav">
+              <span class="spacer"></span>
+              <button type="button" class="btn" data-next="2">Continue <span aria-hidden="true">&#8594;</span></button>
+            </div>
+          </fieldset>
+
+          <!-- ================= STEP 2 ================= -->
+          <fieldset class="step" data-step-panel="2">
+            <p class="step-eyebrow">Step 2 of 5</p>
+            <h2>Tell us about your event.</h2>
+            <p class="step-intro">What is happening, and which rooms or areas do you need?</p>
+            <div class="error-summary" data-error-summary aria-live="polite"></div>
+
+            <div class="field" data-field="eventName">
+              <label for="eventName">Event name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="eventName" name="eventName" autocomplete="off" placeholder="e.g., Relief Society activity night" required />
+              <p class="error-msg">Give the event a name.</p>
+            </div>
+
+            <div class="field" data-field="eventDesc">
+              <label for="eventDesc">What will happen at the event? <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="eventDesc" name="eventDesc" placeholder="A short description: activities, food, anything the building needs to be ready for." required></textarea>
+              <p class="error-msg">Add a short description of the event.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="attendance">Expected attendance</label>
+                <input type="number" id="attendance" name="attendance" min="1" max="2000" inputmode="numeric" placeholder="e.g., 40" />
+              </div>
+              <div class="field">
+                <label for="setupNeeds">Tables, chairs, or other setup</label>
+                <input type="text" id="setupNeeds" name="setupNeeds" autocomplete="off" placeholder="e.g., 8 round tables, 40 chairs" />
+              </div>
+            </div>
+
+            <div class="field" data-field="rooms">
+              <span class="label">Rooms and areas needed <span class="req" aria-hidden="true">*</span></span>
+              <div class="check-list cols" id="roomList">
+                <label class="check-item"><input type="checkbox" name="rooms" value="Cultural Hall" /><span>Cultural Hall</span></label>
+                <label class="check-item"><input type="checkbox" name="rooms" value="Cultural Hall 1/3" /><span>Cultural Hall 1/3</span></label>
+                <label class="check-item"><input type="checkbox" name="rooms" value="Stage" /><span>Stage</span></label>
+                <label class="check-item"><input type="checkbox" name="rooms" value="Serving Area" /><span>Serving Area</span></label>
+                <label class="check-item"><input type="checkbox" name="rooms" value="High Council Room" /><span>High Council Room</span></label>
+              </div>
+              <p class="error-msg">Select at least one room or area.</p>
+            </div>
+
+
+            <div class="nav">
+              <button type="button" class="btn secondary" data-back="1">Back</button>
+              <span class="spacer"></span>
+              <button type="button" class="btn" data-next="3">Continue <span aria-hidden="true">&#8594;</span></button>
+            </div>
+          </fieldset>
+
+          <!-- ================= STEP 3 ================= -->
+          <fieldset class="step" data-step-panel="3">
+            <p class="step-eyebrow">Step 3 of 5</p>
+            <h2>Contact and building access.</h2>
+            <p class="step-intro">Who is responsible for this event, and do you need temporary building access?</p>
+            <div class="error-summary" data-error-summary aria-live="polite"></div>
+
+            <div class="field" data-field="requesterName">
+              <label for="requesterName">Your full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="requesterName" name="requesterName" autocomplete="name" required />
+              <p class="error-msg">Enter your name.</p>
+            </div>
+
+            <div class="field">
+              <label for="wardOrg">Ward or organization</label>
+              <input type="text" id="wardOrg" name="wardOrg" autocomplete="organization" placeholder="e.g., Shoreline 2nd Ward Relief Society" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field" data-field="phone">
+                <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Best number for questions" required />
+                <p class="error-msg">Enter a phone number the building rep can reach you at.</p>
+              </div>
+              <div class="field" data-field="email">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+                <p class="error-msg">Enter a valid email address.</p>
+              </div>
+            </div>
+
+            <div class="field" data-field="kindoo">
+              <span class="label">Do you need temporary building access (Kindoo)? <span class="req" aria-hidden="true">*</span></span>
+              <div class="check-list" role="radiogroup" aria-label="Kindoo access">
+                <label class="check-item"><input type="radio" name="kindoo" value="Yes" /><span>Yes — I need temporary access<span class="sub">Access is set up only after the reservation is approved.</span></span></label>
+                <label class="check-item"><input type="radio" name="kindoo" value="No" /><span>No — someone with access will open the building, or I already have access</span></label>
+              </div>
+              <p class="error-msg">Choose whether you need Kindoo access.</p>
+            </div>
+
+            <div id="kindooDetails" class="hidden">
+              <div class="callout">
+                <p><strong>Kindoo matches on your Church Account email.</strong></p>
+                <p>Enter the email address <strong>exactly as it is saved in your Church Account</strong> — spelling, dots, and all. If it does not match, the temporary access will not work.</p>
+              </div>
+              <div class="field" data-field="kindooEmail">
+                <label for="kindooEmail">Church Account email for Kindoo access <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="kindooEmail" name="kindooEmail" autocomplete="email" placeholder="Exactly as saved in your Church Account" />
+                <p class="error-msg">Enter the email exactly as saved in your Church Account.</p>
+              </div>
+              <div class="field">
+                <label for="kindooWho">Name of the person who needs access, if different from you</label>
+                <input type="text" id="kindooWho" name="kindooWho" autocomplete="off" placeholder="Optional — leave blank if it is you" />
+                <p class="hint">If someone else needs access, they will also need to provide their own Church Account email — add it in the notes below.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Anything else the building rep should know?</label>
+              <textarea id="notes" name="notes" placeholder="Optional — questions, recurring dates, special needs, extra Kindoo emails."></textarea>
+            </div>
+
+            <div class="nav">
+              <button type="button" class="btn secondary" data-back="2">Back</button>
+              <span class="spacer"></span>
+              <button type="button" class="btn" data-next="4">Review my request <span aria-hidden="true">&#8594;</span></button>
+            </div>
+          </fieldset>
+
+          <!-- ================= STEP 4 ================= -->
+          <fieldset class="step" data-step-panel="4">
+            <p class="step-eyebrow">Step 4 of 5</p>
+            <h2>Review your request.</h2>
+            <p class="step-intro">Check everything below. Use Edit to fix anything before you finish.</p>
+            <div class="error-summary" data-error-summary aria-live="polite"></div>
+            <div id="reviewContent" class="review-list"></div>
+
+            <div class="callout" style="margin-top:1rem;">
+              <p><strong>Submitting a request does not mean it is approved.</strong></p>
+              <p>The building rep will check the official Church calendar, starting with your first choice. If it is already taken, they will check your backups and, if you said you are flexible, suggest other open times. Nothing is reserved, and no Kindoo access is set up, until they confirm with you.</p>
+            </div>
+
+            <div class="field" data-field="ackConfirm">
+              <label class="check-item plain">
+                <input type="checkbox" id="ackConfirm" />
+                <span>I understand this is a request only — it is not approved until the building rep confirms it. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="error-msg">Please confirm you understand the request is not approved yet.</p>
+            </div>
+
+            <div class="nav">
+              <button type="button" class="btn secondary" data-back="3">Back</button>
+              <span class="spacer"></span>
+              <button type="button" class="btn" id="finishBtn">Finish and get my summary</button>
+            </div>
+          </fieldset>
+
+          <!-- ================= STEP 5 ================= -->
+          <fieldset class="step" data-step-panel="5">
+            <div class="done-badge" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <p class="step-eyebrow">Step 5 of 5</p>
+            <h2>Your request is ready to send.</h2>
+            <p class="step-intro">
+              This page cannot save or send your request by itself. <strong>Copy the summary below and send it to the building rep</strong>
+              (text or email). That sends in everything at once — the date, building, rooms, and Kindoo details.
+            </p>
+
+            <div class="callout">
+              <p><strong>Submitting a request does not mean it is approved.</strong></p>
+              <p>The building rep will check the official Church calendar, starting with your first choice. If it is already taken, they will check your backups and suggest other options where they can, then confirm with you. Unmarked dates are not a guarantee of availability.</p>
+            </div>
+
+            <div class="summary-box">
+              <h3>Your reservation request summary</h3>
+              <pre class="summary-text" id="summaryText" tabindex="0"></pre>
+            </div>
+
+            <div class="nav no-rule" style="margin-top:0.5rem;">
+              <button type="button" class="btn" id="copyBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy summary
+              </button>
+              <button type="button" class="btn secondary" id="downloadBtn">Download as a text file</button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+
+            <div class="nav">
+              <button type="button" class="btn secondary" id="startOverBtn">Start a new request</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside>
+          <div class="side-panel">
+            <span class="fic" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3M10.2 4h3.6"/><path d="M12 5.5 5 10v9.5h14V10l-7-4.5Z"/><path d="M9.5 19.5v-4.5h5v4.5"/><path d="M2.5 19.5h19"/></svg>
+            </span>
+            <p>Check the rules, choose your time, and send one complete request.</p>
+            <ol class="side-steps">
+              <li><span class="n">1</span> Tell us the times you are hoping for</li>
+              <li><span class="n">2</span> Tell us the areas you need</li>
+              <li><span class="n">3</span> The building rep checks the calendar and confirms</li>
+            </ol>
+          </div>
+
+          <div class="side-note">
+            <span class="nic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h4>A quick note on availability</h4>
+            <p><strong>Unmarked dates are not a guarantee of availability.</strong> This page is not connected to the complete official Church calendar, so a date that looks open here may already be booked.</p>
+            <p>The building rep checks the official calendar and confirms every request before anything is scheduled. If your first choice is taken, they will check your backup times and offer other options where they can. Submitting a request does not mean it is approved.</p>
+          </div>
+
+          <div class="side-note">
+            <h4>Planning your gathering</h4>
+            <ul>
+              <li><strong>Hours:</strong> 7:00 a.m. – 10:00 p.m., Mountain Time.</li>
+              <li><strong>Mondays:</strong> events must end by 6:00 p.m.</li>
+              <li><strong>Tuesdays &amp; Wednesdays:</strong> 6:00–10:00 p.m. at the Stake Center is reserved for Mutual, every week.</li>
+              <li><strong>Thursdays:</strong> 6:00–10:00 p.m. at the Stake Center is reserved for Relief Society, every week.</li>
+              <li><strong>Sundays:</strong> buildings are not available for reservations.</li>
+              <li><strong>Setup &amp; cleanup:</strong> include them in the time window you request.</li>
+              <li><strong>Kindoo:</strong> temporary keys require the email exactly as saved in your Church account.</li>
+              <li><strong>2027 closure:</strong> West Gentile and the Bowery are closed for all of 2027. For 2027 dates, request the Stake Center. December 2026 dates at West Gentile and the Bowery are still requestable.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="foot">
+        <span class="fbrand">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v3M10.2 4h3.6"/><path d="M12 5.5 5 10v9.5h14V10l-7-4.5Z"/><path d="M9.5 19.5v-4.5h5v4.5"/><path d="M2.5 19.5h19"/></svg>
+          Layton Utah Shoreline Stake
+        </span>
+        <span>Reservations are approved and scheduled by the building rep. Nothing on this page reserves a building or issues Kindoo access on its own.</span>
+        <span>Stake Center · West Gentile · Bowery</span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var form = document.getElementById("requestForm");
+        var currentStep = 1;
+
+        function $(id) { return document.getElementById(id); }
+        function val(id) { var el = $(id); return el ? el.value.trim() : ""; }
+        function checkedValues(name) {
+          var out = [];
+          var nodes = form.querySelectorAll('input[name="' + name + '"]:checked');
+          for (var i = 0; i < nodes.length; i++) out.push(nodes[i].value);
+          return out;
+        }
+        function radioValue(name) {
+          var el = form.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : "";
+        }
+
+        /* ---------- Time / date helpers ---------- */
+        function timeToMinutes(t) {
+          if (!t) return null;
+          var parts = t.split(":");
+          return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+        function formatTime(t) {
+          var mins = timeToMinutes(t);
+          if (mins === null) return "";
+          var h = Math.floor(mins / 60), m = mins % 60;
+          var suffix = h >= 12 ? "p.m." : "a.m.";
+          var h12 = h % 12; if (h12 === 0) h12 = 12;
+          return h12 + ":" + (m < 10 ? "0" + m : m) + " " + suffix;
+        }
+        function parseDate(value) {
+          if (!value) return null;
+          var parts = value.split("-");
+          return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        }
+        function formatDate(value) {
+          var d = parseDate(value);
+          if (!d) return "";
+          return d.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+        }
+        function toISODate(d) {
+          var m = d.getMonth() + 1, day = d.getDate();
+          return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+        }
+        function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+        /* ---------- 2027 closure: West Gentile & Bowery ---------- */
+        function isClosedFacility(facility) {
+          return facility === "West Gentile" || facility === "Bowery";
+        }
+        function isClosedCombo(facility, d) {
+          return isClosedFacility(facility) && !!d && d.getFullYear() === 2027;
+        }
+        function closureMessage(facility, dateValue) {
+          return facility + " is closed for all of 2027, so " + formatDate(dateValue) +
+            " can't be requested there. Please request the Stake Center (400 S 2200 W) for that date, or pick a December 2026 date at " + facility + ".";
+        }
+        function updateClosureNotice() {
+          var notice = $("closureNotice"), text = $("closureNoticeText");
+          if (!notice || !text) return;
+          var facility = radioValue("facility");
+          var dateValue = val("date");
+          if (isClosedCombo(facility, parseDate(dateValue))) {
+            notice.classList.add("is-blocked");
+            text.innerHTML = "<strong>" + escapeHtml(closureMessage(facility, dateValue)) + "</strong>";
+          } else {
+            notice.classList.remove("is-blocked");
+            text.innerHTML = "<strong>West Gentile and the Bowery are closed for all of 2027.</strong> December 2026 dates there are still requestable. For any 2027 date, please request the <strong>Stake Center</strong> (400 S 2200 W) instead.";
+          }
+        }
+
+        /* ---------- Weekly evening blocks: Mutual / Relief Society ----------
+           Stake Center only: Tue & Wed 6-10 p.m. Mutual,
+           Thu 6-10 p.m. Relief Society, every week. On major holidays
+           those groups do not meet and the building is not closed,
+           so the evening is open to request. */
+        function majorHolidayName(d) {
+          if (!d) return "";
+          var m = d.getMonth() + 1, day = d.getDate(), dow = d.getDay();
+          if (m === 1 && day === 1) return "New Year's Day";
+          if (m === 7 && day === 4) return "Independence Day";
+          if (m === 7 && day === 24) return "Pioneer Day";
+          if (m === 11 && dow === 4 && day >= 22 && day <= 28) return "Thanksgiving";
+          if (m === 12 && day === 24) return "Christmas Eve";
+          if (m === 12 && day === 25) return "Christmas Day";
+          if (m === 12 && day === 31) return "New Year's Eve";
+          return "";
+        }
+        function eveningBlock(facility, d) {
+          if (facility !== "Stake Center" || !d) return null;
+          var dow = d.getDay();
+          if (dow === 2) return { group: "Mutual", dayName: "Tuesday" };
+          if (dow === 3) return { group: "Mutual", dayName: "Wednesday" };
+          if (dow === 4) return { group: "Relief Society", dayName: "Thursday" };
+          return null;
+        }
+        function choiceHolidayNote(facility, dateVal, start, end) {
+          var d = parseDate(dateVal);
+          var block = eveningBlock(facility, d);
+          if (!block) return "";
+          var holiday = majorHolidayName(d);
+          var sMin = timeToMinutes(start), eMin = timeToMinutes(end);
+          if (holiday && eMin !== null && eMin > 18 * 60 && (sMin === null || sMin < 22 * 60)) {
+            return holiday + " — " + block.group + " does not meet on major holidays and the building is not closed, so this evening is open to request. The building rep will confirm the holiday schedule.";
+          }
+          return "";
+        }
+
+        /* ---------- Blocked-out time options ----------
+           Time fields are dropdowns, not free-form inputs, so a time
+           that is not available for the chosen building and date is
+           shown blocked out and cannot be selected at all. */
+        function minutesToValue(mins) {
+          var h = Math.floor(mins / 60), m = mins % 60;
+          return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+        }
+        function timeWindowFor(facility, dateVal, isBackup) {
+          if (!facility) {
+            return { ready: false, placeholder: "Choose a building first",
+              hint: "Choose a building above first. Times that aren't available for that building and date will be blocked out and can't be selected." };
+          }
+          if (!dateVal) {
+            return { ready: false, placeholder: isBackup ? "Pick a backup date first" : "Pick a date first",
+              hint: (isBackup ? "Pick a backup date first. " : "Pick your first-choice date above first. ") +
+                "Times that aren't available for that day will be blocked out and can't be selected." };
+          }
+          var d = parseDate(dateVal);
+          if (!d) return { ready: false, placeholder: "Pick a date first", hint: "" };
+          if (d.getDay() === 0) {
+            return { ready: false, placeholder: "Sundays unavailable — pick another date",
+              hint: "That date is a Sunday, and buildings are not available on Sundays. Pick another date and its available times will appear here." };
+          }
+          if (isClosedCombo(facility, d)) {
+            return { ready: false, placeholder: "Closed in 2027 — pick another date",
+              hint: closureMessage(facility, dateVal) };
+          }
+          var block = eveningBlock(facility, d);
+          var holiday = majorHolidayName(d);
+          if (block && !holiday) {
+            return { ready: true, latestEnd: 18 * 60, blockSuffix: " — reserved for " + block.group,
+              hint: block.dayName + " evening from 6:00 to 10:00 p.m. at the Stake Center is reserved for " + block.group +
+                ", so those times are blocked out in the time lists and can't be selected. The latest end time that day is 6:00 p.m. Include all setup and cleanup in the window you choose." };
+          }
+          if (d.getDay() === 1) {
+            return { ready: true, latestEnd: 18 * 60, blockSuffix: " — Mondays end by 6:00 p.m.",
+              hint: "Monday events must end by 6:00 p.m., so evening times are blocked out in the time lists and can't be selected. Include all setup and cleanup in the window you choose." };
+          }
+          if (block && holiday) {
+            return { ready: true, latestEnd: 22 * 60, blockSuffix: "",
+              hint: "That is " + holiday + ". " + block.group + " does not meet on major holidays and the building is not closed, so the evening is open to request. Include all setup and cleanup in the window you choose." };
+          }
+          return { ready: true, latestEnd: 22 * 60, blockSuffix: "",
+            hint: "Include all setup and cleanup time in every time you list. Choose the window you need, not the entire available window." };
+        }
+        function populateTimeSelect(id, kind, win, otherVal) {
+          var select = $(id);
+          if (!select) return;
+          var current = select.value;
+          var otherMin = timeToMinutes(otherVal);
+          var readyPlaceholder = id === "startTime" ? "Optional — leave blank if unsure" : "Choose a time";
+          var html = '<option value="">' + escapeHtml(win.ready ? readyPlaceholder : win.placeholder) + "</option>";
+          var currentStillValid = false;
+          if (win.ready) {
+            var first = kind === "start" ? 7 * 60 : 7 * 60 + 15;
+            var last = kind === "start" ? 21 * 60 + 45 : 22 * 60;
+            for (var mins = first; mins <= last; mins += 15) {
+              var value = minutesToValue(mins);
+              var suffix = "";
+              if ((kind === "start" && mins >= win.latestEnd) || (kind === "end" && mins > win.latestEnd)) {
+                suffix = win.blockSuffix || " — unavailable";
+              } else if (kind === "end" && otherMin !== null && mins <= otherMin) {
+                suffix = " — must be after the start time";
+              } else if (kind === "start" && otherMin !== null && mins >= otherMin) {
+                suffix = " — must be before the end time";
+              }
+              var disabled = suffix !== "";
+              if (value === current && !disabled) currentStillValid = true;
+              html += '<option value="' + value + '"' + (disabled ? " disabled" : "") + ">" +
+                escapeHtml(formatTime(value) + suffix) + "</option>";
+            }
+          }
+          select.innerHTML = html;
+          select.disabled = !win.ready;
+          select.value = currentStillValid ? current : "";
+        }
+        function updateChoiceTimes(dateId, startId, endId, hintId, isBackup) {
+          var win = timeWindowFor(radioValue("facility"), val(dateId), isBackup);
+          populateTimeSelect(startId, "start", win, val(endId));
+          populateTimeSelect(endId, "end", win, val(startId));
+          var hint = $(hintId);
+          if (hint) hint.textContent = win.hint;
+        }
+        function updateTimeOptions() {
+          updateChoiceTimes("date", "startTime", "endTime", "primaryTimeHint", false);
+          updateChoiceTimes("backup1Date", "backup1Start", "backup1End", "backup1TimeHint", true);
+          updateChoiceTimes("backup2Date", "backup2Start", "backup2End", "backup2TimeHint", true);
+        }
+
+        /* ---------- Field error helpers ---------- */
+        function setFieldError(fieldName, message) {
+          var wrap = form.querySelector('[data-field="' + fieldName + '"]');
+          if (!wrap) return;
+          wrap.classList.add("invalid");
+          var msg = wrap.querySelector(".error-msg");
+          if (msg && message) msg.textContent = message;
+        }
+        function clearFieldError(fieldName) {
+          var wrap = form.querySelector('[data-field="' + fieldName + '"]');
+          if (wrap) wrap.classList.remove("invalid");
+        }
+        function clearStepErrors(step) {
+          var panel = form.querySelector('[data-step-panel="' + step + '"]');
+          if (!panel) return;
+          var invalids = panel.querySelectorAll(".field.invalid, .invalid");
+          for (var i = 0; i < invalids.length; i++) invalids[i].classList.remove("invalid");
+          var summary = panel.querySelector("[data-error-summary]");
+          if (summary) { summary.classList.remove("show"); summary.innerHTML = ""; }
+        }
+        function showStepErrors(step, errors) {
+          var panel = form.querySelector('[data-step-panel="' + step + '"]');
+          if (!panel) return;
+          var summary = panel.querySelector("[data-error-summary]");
+          if (!summary) return;
+          var html = "<p>Please fix the following before continuing:</p><ul>";
+          for (var i = 0; i < errors.length; i++) html += "<li>" + errors[i] + "</li>";
+          html += "</ul>";
+          summary.innerHTML = html;
+          summary.classList.add("show");
+          summary.setAttribute("tabindex", "-1");
+          summary.focus({ preventScroll: false });
+        }
+
+        /* ---------- Calendar ---------- */
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var minMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        var maxMonth = new Date(today.getFullYear(), today.getMonth() + 11, 1);
+        var calCursor = new Date(minMonth.getTime());
+        var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        function renderCalendar() {
+          var grid = $("calGrid");
+          var year = calCursor.getFullYear(), month = calCursor.getMonth();
+          $("calTitle").textContent = calCursor.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+          $("calPrev").disabled = calCursor <= minMonth;
+          $("calNext").disabled = calCursor >= maxMonth;
+
+          var html = "";
+          for (var d = 0; d < 7; d++) html += '<span class="cal-dow" aria-hidden="true">' + DOW[d] + "</span>";
+          var firstDow = new Date(year, month, 1).getDay();
+          var daysInMonth = new Date(year, month + 1, 0).getDate();
+          for (var b = 0; b < firstDow; b++) html += '<span class="cal-blank" aria-hidden="true"></span>';
+          var selected = val("date");
+          var facility = radioValue("facility");
+          for (var day = 1; day <= daysInMonth; day++) {
+            var dt = new Date(year, month, day);
+            var iso = toISODate(dt);
+            var isSunday = dt.getDay() === 0;
+            var isPast = dt < today;
+            var isClosed = isClosedCombo(facility, dt);
+            var disabled = isSunday || isPast || isClosed;
+            var cls = "cal-day";
+            if (iso === selected) cls += " is-selected";
+            if (dt.getTime() === today.getTime()) cls += " is-today";
+            var label = dt.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+            if (isClosed) label += " — " + facility + " is closed for all of 2027; request the Stake Center instead";
+            else if (isSunday) label += " — Sundays are unavailable";
+            else {
+              var block = eveningBlock(facility, dt);
+              var holiday = majorHolidayName(dt);
+              if (block && holiday) label += " — " + holiday + ": " + block.group + " does not meet on major holidays, so the evening is open to request";
+              else if (block) label += " — evening 6:00 to 10:00 p.m. reserved for " + block.group + " at the Stake Center; daytime is requestable, ending by 6:00 p.m.";
+              else if (!facility && (dt.getDay() === 2 || dt.getDay() === 3 || dt.getDay() === 4) && !holiday) label += " — at the Stake Center, the 6:00 to 10:00 p.m. evening is reserved for " + (dt.getDay() === 4 ? "Relief Society" : "Mutual");
+            }
+            if (isPast) label += " — in the past";
+            html += '<button type="button" class="' + cls + '" data-cal-date="' + iso + '" aria-label="' + label + '"' + (disabled ? " disabled" : "") + ">" + day + "</button>";
+          }
+          grid.innerHTML = html;
+          var btns = grid.querySelectorAll("[data-cal-date]");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener("click", function () {
+              var input = $("date");
+              input.value = this.getAttribute("data-cal-date");
+              input.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+          }
+        }
+
+        function updateSelectedPanel() {
+          var value = val("date");
+          var label = $("selectedDateLabel"), hint = $("dateHint"), chip = $("selectedWindow");
+          if (!value) {
+            label.textContent = "No date picked yet";
+            hint.textContent = "Tap a day above to choose your first-choice date. Buildings are closed to reservations on Sundays, Mondays must end by 6:00 p.m., and Tuesday, Wednesday, and Thursday evenings at the Stake Center are reserved for Mutual and Relief Society.";
+            chip.classList.add("hidden");
+            chip.textContent = "";
+            return;
+          }
+          var d = parseDate(value);
+          var facility = radioValue("facility");
+          label.textContent = formatDate(value);
+          if (isClosedCombo(facility, d)) {
+            hint.textContent = closureMessage(facility, value);
+            chip.classList.add("hidden");
+            chip.textContent = "";
+            return;
+          }
+          if (d && d.getDay() === 0) {
+            hint.textContent = "That date is a Sunday — buildings are not available on Sundays. Pick another day.";
+            chip.classList.add("hidden");
+            return;
+          }
+          var block = eveningBlock(facility, d);
+          var holiday = majorHolidayName(d);
+          if (block && holiday) {
+            hint.textContent = "That is " + holiday + ". " + block.group + " does not meet on major holidays and the building is not closed, so the evening is open to request. The building rep will confirm the holiday schedule.";
+            chip.textContent = "7:00 AM–10:00 PM";
+          } else if (block) {
+            hint.textContent = "Daytime appears available, subject to confirmation, but " + block.dayName + " evening at the Stake Center is reserved for " + block.group + " from 6:00 to 10:00 p.m. Please plan to end by 6:00 p.m., or choose another day for an evening event.";
+            chip.textContent = "7:00 AM–6:00 PM";
+          } else if (d && d.getDay() === 1) {
+            hint.textContent = "Appears available — subject to confirmation. Mondays must end by 6:00 p.m.";
+            chip.textContent = "7:00 AM–6:00 PM";
+          } else if (!facility && d && (d.getDay() === 2 || d.getDay() === 3 || d.getDay() === 4) && !holiday) {
+            hint.textContent = "Appears available — subject to confirmation by the building rep. Note: at the Stake Center, this evening from 6:00 to 10:00 p.m. is reserved for " + (d.getDay() === 4 ? "Relief Society" : "Mutual") + ", so an evening event there would need a different day.";
+            chip.textContent = "7:00 AM–10:00 PM";
+          } else {
+            hint.textContent = "Appears available — subject to confirmation by the building rep.";
+            chip.textContent = "7:00 AM–10:00 PM";
+          }
+          chip.classList.remove("hidden");
+        }
+
+        $("calPrev").addEventListener("click", function () {
+          if (calCursor <= minMonth) return;
+          calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1);
+          renderCalendar();
+        });
+        $("calNext").addEventListener("click", function () {
+          if (calCursor >= maxMonth) return;
+          calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1);
+          renderCalendar();
+        });
+
+        $("date").addEventListener("change", function () {
+          clearFieldError("date");
+          var d = parseDate(this.value);
+          if (d) calCursor = new Date(d.getFullYear(), d.getMonth(), 1);
+          renderCalendar();
+          updateSelectedPanel();
+          updateClosureNotice();
+          updateTimeOptions();
+        });
+
+        var facilityRadios = form.querySelectorAll('input[name="facility"]');
+        for (var f = 0; f < facilityRadios.length; f++) {
+          facilityRadios[f].addEventListener("change", function () {
+            renderCalendar();
+            updateSelectedPanel();
+            updateClosureNotice();
+            updateTimeOptions();
+          });
+        }
+
+        var timeSelectIds = ["startTime", "endTime", "backup1Start", "backup1End", "backup2Start", "backup2End"];
+        for (var ts = 0; ts < timeSelectIds.length; ts++) {
+          $(timeSelectIds[ts]).addEventListener("change", updateTimeOptions);
+        }
+        for (var bd2 = 1; bd2 <= 2; bd2++) {
+          $("backup" + bd2 + "Date").addEventListener("change", updateTimeOptions);
+          $("backup" + bd2 + "Date").addEventListener("input", updateTimeOptions);
+        }
+
+        /* ---------- Validation ---------- */
+        function checkChoice(label, facility, dateVal, start, end, setErr, startOptional) {
+          var errors = [];
+          var d = parseDate(dateVal);
+          function fail(kind, message) { setErr(kind, message); errors.push(message); }
+
+          if (!dateVal || !d) {
+            fail("date", label + ": pick a date.");
+          } else if (d < today) {
+            fail("date", label + " is in the past — choose a future date.");
+          } else if (isClosedCombo(facility, d)) {
+            fail("date", closureMessage(facility, dateVal));
+          } else if (d.getDay() === 0) {
+            fail("date", label + " falls on a Sunday — buildings are not available on Sundays. Choose another day.");
+          }
+
+          var sMin = timeToMinutes(start), eMin = timeToMinutes(end);
+          if (!start && !startOptional) {
+            fail("start", label + ": choose a start time.");
+          } else if (start && sMin !== null && sMin < 7 * 60) {
+            fail("start", label + ": start time cannot be before 7:00 a.m.");
+          } else if (start && sMin !== null && sMin >= 22 * 60) {
+            fail("start", label + ": start time must be before 10:00 p.m.");
+          }
+          if (!end) {
+            fail("end", label + ": choose an end time.");
+          } else if (eMin > 22 * 60) {
+            fail("end", label + ": end time cannot be after 10:00 p.m.");
+          } else if (d && d.getDay() === 1 && eMin > 18 * 60) {
+            fail("end", label + ": Monday events must end by 6:00 p.m.");
+          }
+          if (start && end && sMin !== null && eMin !== null && eMin <= sMin) {
+            fail("end", label + ": end time must be after the start time.");
+          }
+
+          var block = eveningBlock(facility, d);
+          if (block && end && eMin !== null &&
+              (sMin === null || (eMin > sMin && sMin < 22 * 60)) && eMin > 18 * 60 && !majorHolidayName(d)) {
+            fail("window", label + " runs into " + block.dayName + " evening at the Stake Center, which is reserved for " +
+              block.group + " from 6:00 to 10:00 p.m. every week. Please end by 6:00 p.m. or pick a different day for an evening event. " +
+              "(On major holidays " + block.group + " does not meet and the building is not closed, so those evenings are open.)");
+          }
+          return errors;
+        }
+
+        function validateStep1() {
+          clearStepErrors(1);
+          var errors = [];
+
+          var facility = radioValue("facility");
+          if (!facility) {
+            setFieldError("facility", "Choose a building.");
+            errors.push("Choose a building: Stake Center, West Gentile, or Bowery.");
+          }
+
+          var primaryField = { date: "date", start: "startTime", end: "endTime", window: "endTime" };
+          errors = errors.concat(checkChoice("Your first choice", facility, val("date"), val("startTime"), val("endTime"),
+            function (kind, message) { setFieldError(primaryField[kind], message); }, true));
+          if (isClosedCombo(facility, parseDate(val("date")))) {
+            setFieldError("facility", facility + " is closed for all of 2027. Request the Stake Center (400 S 2200 W) for 2027 dates.");
+            updateClosureNotice();
+          }
+
+          var seen = {};
+          if (val("date") && val("startTime") && val("endTime")) {
+            seen[val("date") + "|" + val("startTime") + "|" + val("endTime")] = true;
+          }
+          for (var n = 1; n <= 2; n++) {
+            (function (n) {
+              var bDate = val("backup" + n + "Date");
+              var bStart = val("backup" + n + "Start");
+              var bEnd = val("backup" + n + "End");
+              if (!bDate && !bStart && !bEnd) return;
+              if (!bDate || !bStart || !bEnd) {
+                var incomplete = "Backup option " + n + " is incomplete — add its date, start time, and end time, or clear it.";
+                setFieldError("backup" + n, incomplete);
+                errors.push(incomplete);
+                return;
+              }
+              var key = bDate + "|" + bStart + "|" + bEnd;
+              if (seen[key]) {
+                var dup = "Backup option " + n + " is the same as an earlier choice — pick a different time or clear it.";
+                setFieldError("backup" + n, dup);
+                errors.push(dup);
+                return;
+              }
+              seen[key] = true;
+              errors = errors.concat(checkChoice("Backup option " + n, facility, bDate, bStart, bEnd,
+                function (kind, message) { setFieldError("backup" + n, message); }));
+            })(n);
+          }
+
+          if (!$("setupConfirm").checked) {
+            setFieldError("setupConfirm");
+            errors.push("Confirm that every time you listed includes setup and cleanup.");
+          }
+          if (!radioValue("flexibility")) {
+            setFieldError("flexibility");
+            errors.push("Tell us whether the building rep can suggest other times if yours are taken.");
+          }
+          return errors;
+        }
+
+        function validateStep2() {
+          clearStepErrors(2);
+          var errors = [];
+          if (!val("eventName")) {
+            setFieldError("eventName");
+            errors.push("Give the event a name.");
+          }
+          if (!val("eventDesc")) {
+            setFieldError("eventDesc");
+            errors.push("Add a short description of the event.");
+          }
+          var rooms = checkedValues("rooms");
+          if (rooms.length === 0) {
+            setFieldError("rooms");
+            errors.push("Select at least one room or area.");
+          }
+          return errors;
+        }
+
+        function validateStep3() {
+          clearStepErrors(3);
+          var errors = [];
+          if (!val("requesterName")) {
+            setFieldError("requesterName");
+            errors.push("Enter your full name.");
+          }
+          if (!val("phone")) {
+            setFieldError("phone");
+            errors.push("Enter a phone number the building rep can reach you at.");
+          }
+          if (!emailOk(val("email"))) {
+            setFieldError("email");
+            errors.push("Enter a valid email address.");
+          }
+          var kindoo = radioValue("kindoo");
+          if (!kindoo) {
+            setFieldError("kindoo");
+            errors.push("Choose whether you need temporary Kindoo access.");
+          } else if (kindoo === "Yes" && !emailOk(val("kindooEmail"))) {
+            setFieldError("kindooEmail");
+            errors.push("Enter the Church Account email for Kindoo access, exactly as saved in the account.");
+          }
+          return errors;
+        }
+
+        function validateStep4() {
+          clearStepErrors(4);
+          var errors = [];
+          if (!$("ackConfirm").checked) {
+            setFieldError("ackConfirm");
+            errors.push("Confirm you understand the request is not approved until the building rep confirms it.");
+          }
+          return errors;
+        }
+
+        /* ---------- Step navigation ---------- */
+        function goToStep(step) {
+          currentStep = step;
+          var panels = form.querySelectorAll("[data-step-panel]");
+          for (var i = 0; i < panels.length; i++) {
+            panels[i].classList.toggle("is-active", parseInt(panels[i].getAttribute("data-step-panel"), 10) === step);
+          }
+          var items = document.querySelectorAll("#progress li");
+          for (var j = 0; j < items.length; j++) {
+            var n = parseInt(items[j].getAttribute("data-step"), 10);
+            items[j].classList.toggle("is-current", n === step);
+            items[j].classList.toggle("is-done", n < step);
+            if (n === step) items[j].setAttribute("aria-current", "step");
+            else items[j].removeAttribute("aria-current");
+            if (n < step) items[j].querySelector(".num").innerHTML = "&#10003;";
+            else items[j].querySelector(".num").textContent = n;
+          }
+          if (step === 4) buildReview();
+          var heading = form.querySelector('[data-step-panel="' + step + '"] h2');
+          if (heading) {
+            heading.setAttribute("tabindex", "-1");
+            heading.focus({ preventScroll: true });
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        var validators = { 1: validateStep1, 2: validateStep2, 3: validateStep3 };
+
+        var nextBtns = form.querySelectorAll("[data-next]");
+        for (var a = 0; a < nextBtns.length; a++) {
+          nextBtns[a].addEventListener("click", function () {
+            var target = parseInt(this.getAttribute("data-next"), 10);
+            var from = target - 1;
+            var errors = validators[from] ? validators[from]() : [];
+            if (errors.length) { showStepErrors(from, errors); return; }
+            goToStep(target);
+          });
+        }
+        var backBtns = form.querySelectorAll("[data-back]");
+        for (var b = 0; b < backBtns.length; b++) {
+          backBtns[b].addEventListener("click", function () {
+            goToStep(parseInt(this.getAttribute("data-back"), 10));
+          });
+        }
+
+        /* ---------- Kindoo toggle ---------- */
+        var kindooRadios = form.querySelectorAll('input[name="kindoo"]');
+        for (var k = 0; k < kindooRadios.length; k++) {
+          kindooRadios[k].addEventListener("change", function () {
+            var show = radioValue("kindoo") === "Yes";
+            $("kindooDetails").classList.toggle("hidden", !show);
+            clearFieldError("kindoo");
+          });
+        }
+
+        /* ---------- Collect request ---------- */
+        function collect() {
+          var rooms = checkedValues("rooms");
+          var facility = radioValue("facility");
+          var facilityAddress = "";
+          if (facility === "Stake Center") facilityAddress = "400 S 2200 W, Layton, UT 84041";
+          if (facility === "West Gentile" || facility === "Bowery") facilityAddress = "2120 W Gentile Street, Layton, UT 84041";
+          var backups = [];
+          for (var n = 1; n <= 2; n++) {
+            var bDate = val("backup" + n + "Date");
+            var bStart = val("backup" + n + "Start");
+            var bEnd = val("backup" + n + "End");
+            if (bDate && bStart && bEnd) {
+              backups.push({
+                label: "Backup option " + n,
+                date: bDate,
+                dateLabel: formatDate(bDate),
+                startTime: bStart,
+                endTime: bEnd,
+                startLabel: formatTime(bStart),
+                endLabel: formatTime(bEnd),
+                holidayNote: choiceHolidayNote(facility, bDate, bStart, bEnd)
+              });
+            }
+          }
+          return {
+            facility: facility,
+            facilityAddress: facilityAddress,
+            date: val("date"),
+            dateLabel: formatDate(val("date")),
+            startTime: val("startTime"),
+            endTime: val("endTime"),
+            startLabel: formatTime(val("startTime")),
+            endLabel: formatTime(val("endTime")),
+            holidayNote: choiceHolidayNote(facility, val("date"), val("startTime"), val("endTime")),
+            backups: backups,
+            flexibility: radioValue("flexibility"),
+            eventName: val("eventName"),
+            eventDesc: val("eventDesc"),
+            attendance: val("attendance"),
+            setupNeeds: val("setupNeeds"),
+            rooms: rooms,
+            requesterName: val("requesterName"),
+            wardOrg: val("wardOrg"),
+            phone: val("phone"),
+            email: val("email"),
+            kindoo: radioValue("kindoo"),
+            kindooEmail: val("kindooEmail"),
+            kindooWho: val("kindooWho"),
+            notes: val("notes")
+          };
+        }
+
+        function durationLabel(r) {
+          var s = timeToMinutes(r.startTime), e = timeToMinutes(r.endTime);
+          if (s === null || e === null || e <= s) return "";
+          var mins = e - s, h = Math.floor(mins / 60), m = mins % 60;
+          var parts = [];
+          if (h) parts.push(h + (h === 1 ? " hour" : " hours"));
+          if (m) parts.push(m + " minutes");
+          return parts.join(" ");
+        }
+
+        /* ---------- Review ---------- */
+        function row(label, value) {
+          if (!value) return "";
+          return '<div class="review-row"><dt>' + label + '</dt><dd>' + escapeHtml(value) + "</dd></div>";
+        }
+        function escapeHtml(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function buildReview() {
+          var r = collect();
+          var kindooText = "No";
+          if (r.kindoo === "Yes") {
+            kindooText = "Yes — Church Account email: " + r.kindooEmail + (r.kindooWho ? " (for " + r.kindooWho + ")" : "");
+          }
+          var backupRows = "";
+          for (var bi = 0; bi < r.backups.length; bi++) {
+            var bk = r.backups[bi];
+            backupRows += row(bk.label, bk.dateLabel + ", " + bk.startLabel + " – " + bk.endLabel + " Mountain Time (incl. setup & cleanup)");
+            if (bk.holidayNote) backupRows += row("", bk.holidayNote);
+          }
+          if (!r.backups.length) backupRows = row("Backup options", "None listed");
+          var html = "";
+          html += '<div class="review-group"><div class="review-group-head"><h3>When and where</h3><button type="button" class="edit-link" data-edit="1">Edit</button></div><dl class="review-list">'
+            + row("Building", r.facility + (r.facilityAddress ? " — " + r.facilityAddress : ""))
+            + row("First choice", r.dateLabel + ", " + (r.startLabel ? r.startLabel + " – " + r.endLabel + " Mountain Time (" + durationLabel(r) + ", incl. setup & cleanup)" : "start time not specified, ending " + r.endLabel + " Mountain Time (incl. setup & cleanup)"))
+            + (r.holidayNote ? row("", r.holidayNote) : "")
+            + backupRows
+            + row("If unavailable", r.flexibility)
+            + "</dl></div>";
+          html += '<div class="review-group"><div class="review-group-head"><h3>Event and areas</h3><button type="button" class="edit-link" data-edit="2">Edit</button></div><dl class="review-list">'
+            + row("Event", r.eventName)
+            + row("Description", r.eventDesc)
+            + row("Attendance", r.attendance ? "About " + r.attendance + " people" : "")
+            + row("Setup", r.setupNeeds)
+            + row("Rooms", r.rooms.join(", "))
+            + "</dl></div>";
+          html += '<div class="review-group"><div class="review-group-head"><h3>Contact and key</h3><button type="button" class="edit-link" data-edit="3">Edit</button></div><dl class="review-list">'
+            + row("Requester", r.requesterName)
+            + row("Ward / org", r.wardOrg)
+            + row("Phone", r.phone)
+            + row("Email", r.email)
+            + row("Kindoo access", kindooText)
+            + row("Notes", r.notes)
+            + "</dl></div>";
+          $("reviewContent").innerHTML = html;
+          var editBtns = $("reviewContent").querySelectorAll("[data-edit]");
+          for (var i = 0; i < editBtns.length; i++) {
+            editBtns[i].addEventListener("click", function () {
+              goToStep(parseInt(this.getAttribute("data-edit"), 10));
+            });
+          }
+        }
+
+        /* ---------- Summary text ---------- */
+        function buildSummary() {
+          var r = collect();
+          var lines = [];
+          lines.push("BUILDING RESERVATION REQUEST");
+          lines.push("Layton Utah Shoreline Stake");
+          lines.push("----------------------------------------");
+          lines.push("Building: " + r.facility + (r.facilityAddress ? " (" + r.facilityAddress + ")" : ""));
+          lines.push("Times I am hoping for, in order:");
+          lines.push("First choice: " + r.dateLabel + ", " + (r.startLabel ? r.startLabel + " - " + r.endLabel + " Mountain Time (" + durationLabel(r) + ", including setup and cleanup)" : "start time not specified, ending " + r.endLabel + " Mountain Time (including setup and cleanup)"));
+          if (r.holidayNote) lines.push("  Note: " + r.holidayNote);
+          if (r.backups.length) {
+            for (var bi = 0; bi < r.backups.length; bi++) {
+              var bk = r.backups[bi];
+              lines.push(bk.label + ": " + bk.dateLabel + ", " + bk.startLabel + " - " + bk.endLabel + " Mountain Time (including setup and cleanup)");
+              if (bk.holidayNote) lines.push("  Note: " + bk.holidayNote);
+            }
+          } else {
+            lines.push("Backup options: none listed");
+          }
+          lines.push("If none of these times are available: " + r.flexibility);
+          lines.push("");
+          lines.push("Event: " + r.eventName);
+          lines.push("Description: " + r.eventDesc);
+          if (r.attendance) lines.push("Expected attendance: " + r.attendance);
+          if (r.setupNeeds) lines.push("Setup needs: " + r.setupNeeds);
+          lines.push("Rooms / areas needed: " + r.rooms.join(", "));
+          lines.push("");
+          lines.push("Requester: " + r.requesterName);
+          if (r.wardOrg) lines.push("Ward / organization: " + r.wardOrg);
+          lines.push("Phone: " + r.phone);
+          lines.push("Email: " + r.email);
+          lines.push("");
+          if (r.kindoo === "Yes") {
+            lines.push("Temporary Kindoo access: YES");
+            lines.push("Church Account email (exactly as saved): " + r.kindooEmail);
+            if (r.kindooWho) lines.push("Access is for: " + r.kindooWho);
+          } else {
+            lines.push("Temporary Kindoo access: No");
+          }
+          if (r.notes) {
+            lines.push("");
+            lines.push("Notes: " + r.notes);
+          }
+          lines.push("----------------------------------------");
+          lines.push("This is a request only. It is not approved until the building rep checks the official Church calendar and confirms. If the first choice is taken, please check the backups in order and suggest other open times if I said I am flexible.");
+          return lines.join("\n");
+        }
+
+        /* ---------- Finish ---------- */
+        $("finishBtn").addEventListener("click", function () {
+          var allErrors = [];
+          var e1 = validateStep1(); if (e1.length) allErrors.push("Step 1 (when and where) needs attention.");
+          var e2 = validateStep2(); if (e2.length) allErrors.push("Step 2 (event and areas) needs attention.");
+          var e3 = validateStep3(); if (e3.length) allErrors.push("Step 3 (contact and key) needs attention.");
+          var e4 = validateStep4(); if (e4.length) allErrors.push("Confirm you understand the request is not approved yet.");
+          if (allErrors.length) { showStepErrors(4, allErrors); return; }
+          $("summaryText").textContent = buildSummary();
+          $("copyFeedback").textContent = "";
+          goToStep(5);
+        });
+
+        /* ---------- Copy & download ---------- */
+        $("copyBtn").addEventListener("click", function () {
+          var text = $("summaryText").textContent;
+          var feedback = $("copyFeedback");
+          function done() { feedback.textContent = "Copied. Now paste it into a text or email to the building rep."; }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { feedback.textContent = "Copy did not work — press and hold the summary above to select and copy it."; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else { fallback(); }
+        });
+
+        $("downloadBtn").addEventListener("click", function () {
+          var text = $("summaryText").textContent;
+          var r = collect();
+          var blob = new Blob([text], { type: "text/plain" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "building-reservation-request-" + (r.date || "summary") + ".txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          $("copyFeedback").textContent = "Downloaded. Send the file to the building rep, or copy the summary above.";
+        });
+
+        $("startOverBtn").addEventListener("click", function () {
+          form.reset();
+          $("kindooDetails").classList.add("hidden");
+          calCursor = new Date(minMonth.getTime());
+          renderCalendar();
+          updateSelectedPanel();
+          updateClosureNotice();
+          updateTimeOptions();
+          for (var s = 1; s <= 4; s++) clearStepErrors(s);
+          goToStep(1);
+        });
+
+        /* Clear a field's error as the user fixes it */
+        form.addEventListener("input", function (e) {
+          var wrap = e.target.closest ? e.target.closest("[data-field]") : null;
+          if (wrap) wrap.classList.remove("invalid");
+        });
+        form.addEventListener("change", function (e) {
+          var wrap = e.target.closest ? e.target.closest("[data-field]") : null;
+          if (wrap) wrap.classList.remove("invalid");
+        });
+
+        var backupMax = new Date(maxMonth.getFullYear(), maxMonth.getMonth() + 1, 0);
+        for (var bd = 1; bd <= 2; bd++) {
+          var backupDateInput = $("backup" + bd + "Date");
+          if (backupDateInput) {
+            backupDateInput.min = toISODate(today);
+            backupDateInput.max = toISODate(backupMax);
+          }
+        }
+        renderCalendar();
+        updateSelectedPanel();
+        updateClosureNotice();
+        updateTimeOptions();
+        goToStep(1);
+      })();
+    </script>
+  </body>
+</html>
